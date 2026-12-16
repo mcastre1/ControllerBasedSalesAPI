@@ -9,6 +9,22 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new Exception("Database connection string is missing!");
+}
+
+var connectionBuilder = new Npgsql.NpgsqlConnectionStringBuilder(connectionString);
+
+if (string.IsNullOrWhiteSpace(connectionBuilder.Host))
+{
+    throw new Exception("Database hostname is missing!");
+}
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -22,6 +38,8 @@ builder.Services.AddCors(options =>
                   .AllowAnyMethod();
         });
 });
+
+
 
 var app = builder.Build();
 
