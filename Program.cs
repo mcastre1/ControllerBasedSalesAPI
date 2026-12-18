@@ -18,7 +18,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AngularPolicy",
         policy =>
         {
-            policy.WithOrigins("http://localhost:5173")
+            policy.WithOrigins("http://localhost:5173",
+                    "https://frontendsalesmanagement.miguelcastrejongal.workers.dev")
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         });
@@ -27,14 +28,6 @@ builder.Services.AddCors(options =>
 
 
 var app = builder.Build();
-
-// // Apply database migrations
-// using (var scope = app.Services.CreateScope())
-// {
-//     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-//     db.Database.Migrate();
-// }
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
