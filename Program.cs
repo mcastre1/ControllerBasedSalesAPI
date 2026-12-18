@@ -18,7 +18,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AngularPolicy",
         policy =>
         {
-            policy.WithOrigins("http://localhost:5173",
+            policy.WithOrigins("http://localhost:4200",
+            "http://localhost:5173",
                     "https://frontendsalesmanagement.miguelcastrejongal.workers.dev")
                   .AllowAnyHeader()
                   .AllowAnyMethod();
