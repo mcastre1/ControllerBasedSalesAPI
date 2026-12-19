@@ -45,7 +45,7 @@ namespace SalesAPI.Controllers
             {
                 FirstName = customer.FirstName,
                 LastName = customer.LastName,
-                Phone = customer.PhoneNumber,
+                Phone = customer.Phone,
                 Email = customer.Email
             };
 
