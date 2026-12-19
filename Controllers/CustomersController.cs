@@ -68,7 +68,7 @@ namespace SalesAPI.Controllers
             existingCustomer.Email = customerdto.Email;
             existingCustomer.FirstName = customerdto.FirstName;
             existingCustomer.LastName = customerdto.LastName;
-            existingCustomer.Phone = customerdto.PhoneNumber;
+            existingCustomer.Phone = customerdto.Phone;
 
             await _context.SaveChangesAsync();
             return NoContent();
