@@ -44,7 +44,8 @@ var app = builder.Build();
 //     await db.Database.MigrateAsync();
 // }
 
-
+// This will run the identity seeder which creates the demo users and assigns them a role in case they dont exist.
+// In railway we use variables for DemoUsers__AdminEmail, AdminPassword, SalesRepEmail, and SalesRepPassword.
 using (var scope = app.Services.CreateScope())
 {
     await IdentitySeeder.SeedAsync(
