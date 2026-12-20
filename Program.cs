@@ -36,12 +36,13 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Apply pending migrations
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await db.Database.MigrateAsync();
-}
+// Comment this out when there are pending migrations to be done
+// // Apply pending migrations
+// using (var scope = app.Services.CreateScope())
+// {
+//     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+//     await db.Database.MigrateAsync();
+// }
 
 
 // Configure the HTTP request pipeline.
