@@ -1,6 +1,7 @@
 using SalesAPI.Data;
 using Microsoft.EntityFrameworkCore;
-using Npgsql.EntityFrameworkCore.PostgreSQL;
+using Microsoft.AspNetCore.Identity;
+using SalesAPI.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +13,11 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Adding the identity services to the application
+builder.Services.AddIdentityApiEndpoints<ApplicationUser>()   //Identity services for api authenticaiton
+.AddRoles<IdentityRole>()                                       // Add support for application roles
+.AddEntityFrameworkStores<AppDbContext>();                      // Connects identity's user and role storage to EF core database.
 
 builder.Services.AddCors(options =>
 {
@@ -39,8 +45,14 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseCors("AngularPolicy");
 
+// Authentication needs to run before authorization.
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Adds identity's built in authentication endpoints under /auth
+app.MapGroup("/auth")
+   .MapIdentityApi<ApplicationUser>();
 
 app.Run();
