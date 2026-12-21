@@ -64,7 +64,13 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders =
         ForwardedHeaders.XForwardedProto;
+
+    options.KnownProxies.Clear();
+    options.KnownIPNetworks.Clear();
+
+    options.ForwardLimit = 1;
 });
+
 
 builder.Logging.AddFilter(
     "Microsoft.AspNetCore.HttpOverrides",
