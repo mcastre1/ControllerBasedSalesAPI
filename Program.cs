@@ -106,4 +106,11 @@ app.MapControllers();
 app.MapGroup("/auth")
    .MapIdentityApi<ApplicationUser>();
 
+app.MapGet("/debug/scheme", (HttpContext context) =>
+    Results.Ok(new
+    {
+        context.Request.Scheme,
+        context.Request.IsHttps
+    }));
+
 app.Run();
