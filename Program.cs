@@ -2,6 +2,7 @@ using SalesAPI.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using SalesAPI.Models;
+using Microsoft.AspNetCore.Razor.TagHelpers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,13 @@ builder.Services.AddIdentityApiEndpoints<ApplicationUser>()   //Identity service
 .AddRoles<IdentityRole>()                                       // Add support for application roles
 .AddEntityFrameworkStores<AppDbContext>();                      // Connects identity's user and role storage to EF core database.
 
+builder.Services.ConfigureApplicationCookie(options => {
+   options.Cookie.Name = "SalesManagement.Auth";            // Cookie name
+   options.Cookie.HttpOnly = true;                          // Protects cookie from being read with js.
+   options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+   options.Cookie.SameSite = SameSiteMode.None;             // This allows us to have cross site cookies.
+});
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AngularPolicy",
@@ -28,7 +36,8 @@ builder.Services.AddCors(options =>
             "http://localhost:5173",
                     "https://frontendsalesmanagement.miguelcastrejongal.workers.dev")
                   .AllowAnyHeader()
-                  .AllowAnyMethod();
+                  .AllowAnyMethod()
+                  .AllowCredentials();
         });
 });
 
