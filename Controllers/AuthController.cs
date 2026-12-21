@@ -10,11 +10,13 @@ namespace SalesAPI.Controllers
     public class AuthController : ControllerBase
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly SignInManager<ApplicationUser> _signInManager;
 
         public AuthController(
-            UserManager<ApplicationUser> userManager)
-        {
+            UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+        {   
             _userManager = userManager;
+            _signInManager = signInManager;
         }
 
         [Authorize]
@@ -37,6 +39,15 @@ namespace SalesAPI.Controllers
                 UserName = user.UserName,
                 Roles = roles
             });
+        }
+
+        [Authorize]
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+
+            return NoContent();
         }
     }
 }
