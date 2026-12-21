@@ -2,7 +2,7 @@ using SalesAPI.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using SalesAPI.Models;
-using Microsoft.AspNetCore.Razor.TagHelpers;
+using SalesAPI.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -56,6 +56,8 @@ builder.Services.AddAntiforgery(options =>
     options.Cookie.SameSite =
         SameSiteMode.None;
 });
+
+builder.Services.AddScoped<ValidateAntiforgeryTokenFilter>(); // Adds the filter for antiforgery token validation.
 
 var app = builder.Build();
 
