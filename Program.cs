@@ -20,11 +20,12 @@ builder.Services.AddIdentityApiEndpoints<ApplicationUser>()   //Identity service
 .AddRoles<IdentityRole>()                                       // Add support for application roles
 .AddEntityFrameworkStores<AppDbContext>();                      // Connects identity's user and role storage to EF core database.
 
-builder.Services.ConfigureApplicationCookie(options => {
-   options.Cookie.Name = "SalesManagement.Auth";            // Cookie name
-   options.Cookie.HttpOnly = true;                          // Protects cookie from being read with js.
-   options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-   options.Cookie.SameSite = SameSiteMode.None;             // This allows us to have cross site cookies.
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.Name = "SalesManagement.Auth";            // Cookie name
+    options.Cookie.HttpOnly = true;                          // Protects cookie from being read with js.
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.None;             // This allows us to have cross site cookies.
 });
 
 builder.Services.AddCors(options =>
@@ -41,7 +42,20 @@ builder.Services.AddCors(options =>
         });
 });
 
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-XSRF-TOKEN";
 
+    options.Cookie.Name = "SalesManagement.Antiforgery";
+
+    options.Cookie.HttpOnly = true;
+
+    options.Cookie.SecurePolicy =
+        CookieSecurePolicy.Always;
+
+    options.Cookie.SameSite =
+        SameSiteMode.None;
+});
 
 var app = builder.Build();
 
