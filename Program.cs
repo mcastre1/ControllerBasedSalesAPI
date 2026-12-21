@@ -66,6 +66,10 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
         ForwardedHeaders.XForwardedProto;
 });
 
+builder.Logging.AddFilter(
+    "Microsoft.AspNetCore.HttpOverrides",
+    LogLevel.Debug);
+
 var app = builder.Build();
 
 app.UseForwardedHeaders();
