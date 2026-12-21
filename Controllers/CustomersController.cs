@@ -3,11 +3,16 @@ using Microsoft.AspNetCore.Mvc;
 using SalesAPI.Data;
 using SalesAPI.Models;
 using SalesAPI.Dtos;
+using Microsoft.AspNetCore.Authorization;
+using SalesAPI.Filters;
+using SalesAPI.Constants;
 
 namespace SalesAPI.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
+    [ServiceFilter(typeof(ValidateAntiforgeryTokenFilter))]
     public class CustomersController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -39,6 +44,7 @@ namespace SalesAPI.Controllers
 
         // POST: api/Customers
         [HttpPost]
+        [Authorize(Roles = AppRoles.Admin + "," + AppRoles.SalesRep)]
         public async Task<ActionResult> CreateCustomer(CustomerCreateDto customer)
         {
             var newCustomer = new Customer
@@ -56,6 +62,7 @@ namespace SalesAPI.Controllers
 
         // PUT: api/Customers/5
         [HttpPut("{id}")]
+        [Authorize(Roles = AppRoles.Admin)]
         public async Task<ActionResult> UpdateCustomer(int id, CustomerPutDto customerdto)
         {
             var existingCustomer = await _context.Customers.FindAsync(id);
