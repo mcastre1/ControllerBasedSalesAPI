@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using SalesAPI.Models;
 using SalesAPI.Filters;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -59,7 +60,15 @@ builder.Services.AddAntiforgery(options =>
 
 builder.Services.AddScoped<ValidateAntiforgeryTokenFilter>(); // Adds the filter for antiforgery token validation.
 
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders =
+        ForwardedHeaders.XForwardedProto;
+});
+
 var app = builder.Build();
+
+app.UseForwardedHeaders();
 
 // Comment this out when there are pending migrations to be done
 // // Apply pending migrations
