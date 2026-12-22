@@ -51,9 +51,9 @@ namespace SalesAPI.Data
 
             await CreateDemoUserAsync(
                 userManager,
-                configuration["DemonUsers:ViewerEmail"],
+                configuration["DemoUsers:ViewerEmail"],
                 configuration["DemoUsers:ViewerPassword"],
-                AppRoles.SalesRep
+                AppRoles.Viewer
             );
         }
 
