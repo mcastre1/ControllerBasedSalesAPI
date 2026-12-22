@@ -48,6 +48,13 @@ namespace SalesAPI.Data
                 configuration["DemoUsers:SalesRepEmail"],
                 configuration["DemoUsers:SalesRepPassword"],
                 AppRoles.SalesRep);
+
+            await CreateDemoUserAsync(
+                userManager,
+                configuration["DemonUsers:ViewerEmail"],
+                configuration["DemoUsers:ViewerPassword"],
+                AppRoles.SalesRep
+            );
         }
 
         // Helper function to create a user if not created already
