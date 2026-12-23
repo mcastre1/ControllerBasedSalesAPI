@@ -24,6 +24,7 @@ namespace SalesAPI.Controllers
 
         // GET: api/Customers
         [HttpGet]
+        [Authorize(Roles = AppRoles.Admin + ", " + AppRoles.SalesRep)]
         public async Task<ActionResult> GetCustomers()
         {
             var customers = await _context.Customers.ToListAsync();
@@ -32,6 +33,7 @@ namespace SalesAPI.Controllers
 
         // GET: api/Customers/5
         [HttpGet("{id}")]
+        [Authorize(Roles = AppRoles.Admin + ", " + AppRoles.SalesRep)]
         public async Task<ActionResult> GetCustomer(int id)
         {
             var customer = await _context.Customers.FindAsync(id);
@@ -83,6 +85,7 @@ namespace SalesAPI.Controllers
 
         // DELETE: api/Customers/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = AppRoles.Admin)]
         public async Task<ActionResult> DeleteCustomer(int id)
         {
             var customer = await _context.Customers.FindAsync(id);
@@ -93,12 +96,6 @@ namespace SalesAPI.Controllers
             _context.Customers.Remove(customer);
             await _context.SaveChangesAsync();
             return NoContent();
-        }
-
-        // Helper method to check if a customer exists
-        private bool CustomerExists(int id)
-        {
-            return _context.Customers.Any(e => e.Id == id);
         }
     }
 }
